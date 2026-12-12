@@ -25,6 +25,28 @@ The system will also collect environmental data using sensors connected to an ES
 4. Environmental sensors collect information about farm conditions.
 5. The system uses these results to prepare a crop health report.
 
+## System Architecture
+
+The following diagram shows the planned workflow of AgriSense.
+
+```mermaid
+flowchart TD
+    A["Farm Rover"] --> B["Camera: Plant Image Collection"]
+    B --> C["Raspberry Pi"]
+    C --> D["MobileNetV3 AI Model"]
+    D --> E["Disease Classification"]
+
+    F["Environmental Sensors"] --> G["ESP32"]
+    G --> H["Environmental Data"]
+
+    E --> I["FastAPI Backend"]
+    H --> I
+    I --> J["Web Dashboard"]
+    J --> K["Crop Health Report"]
+```
+
+**Note:** The complete rover, Raspberry Pi and sensor integration is under development and testing.
+
 ## Technologies used
 
 - Python
