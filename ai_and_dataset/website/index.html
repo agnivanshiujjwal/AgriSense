@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="AgriSense AI scans photos of Shimla Mirch leaves and provides crop health insights with live field sensor telemetry."
+  >
+
+  <meta
+    name="theme-color"
+    content="#294530"
+  >
+
+  <title>AgriSense AI — Shimla Mirch Leaf Scanner</title>
+
+  <!-- Favicon -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>"
+  >
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- AgriSense CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!--
+    Backend configuration.
+
+    If your FastAPI backend is not running on localhost,
+    set the URL here before script.js loads.
+
+    Example:
+    window.AGRISENSE_API_URL = "http://192.168.1.10:8000";
+  -->
+
+</head>
+
+
+<body>
+
+  <!-- Skip navigation -->
+  <a
+    class="skip-link"
+    href="#detect"
+  >
+    Skip to leaf scanner
+  </a>
+
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+
+  <header class="navbar">
+
+    <a
+      class="logo"
+      href="#home"
+    >
+
+      <span
+        class="logo-mark"
+        aria-hidden="true"
+      >
+        🌶️
+      </span>
+
+      <span class="logo-text">
+        AgriSense<b>AI</b>
+      </span>
+
+    </a>
+
+
+    <nav
+      class="nav-links"
+      aria-label="Primary"
+    >
+
+      <a href="#home">
+        Home
+      </a>
+
+      <a href="#detect">
+        Scan a Leaf
+      </a>
+
+      <a href="#sensors">
+        Field Sensors
+      </a>
+
+      <a href="#how">
+        How It Works
+      </a>
+
+      <a href="#about">
+        About
+      </a>
+
+    </nav>
+
+
+    <a
+      href="#detect"
+      class="nav-cta"
+    >
+      Scan now
+    </a>
+
+  </header>
+
+
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+
+  <main>
+
+
+    <!-- ==========================================================
+         HERO
+         ========================================================== -->
+
+    <section
+      id="home"
+      class="hero"
+    >
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">
+          Field diagnostics, on demand
+        </p>
+
+
+        <h1>
+          Read the leaf<br>
+          <span>before it reads the crop.</span>
+        </h1>
+
+
+        <p class="hero-lede">
+
+          Photograph a Shimla Mirch leaf and AgriSense AI checks it
+          against known disease patterns in under two seconds — no lab,
+          no agronomist on call, no guesswork in the field.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+          <a
+            href="#detect"
+            class="btn btn-primary"
+          >
+
+            Scan a leaf
+
+            <span aria-hidden="true">
+              →
+            </span>
+
+          </a>
+
+
+          <a
+            href="#how"
+            class="btn btn-ghost"
+          >
+
+            How it works
+
+          </a>
+
+        </div>
+
+
+        <dl class="hero-stats">
+
+          <div>
+
+            <dt>
+              Model
+            </dt>
+
+            <dd>
+              MobileNetV3&#8209;Small
+            </dd>
+
+          </div>
+
+
+          <div>
+
+            <dt>
+              Response time
+            </dt>
+
+            <dd>
+              &lt; 2 sec
+            </dd>
+
+          </div>
+
+
+          <div>
+
+            <dt>
+              Crop focus
+            </dt>
+
+            <dd>
+              Shimla&nbsp;Mirch
+            </dd>
+
+          </div>
+
+        </dl>
+
+      </div>
+
+
+      <!-- Hero scanner -->
+
+      <div
+        class="hero-visual"
+        aria-hidden="true"
+      >
+
+        <div class="scan-frame">
+
+          <span class="scan-corner tl"></span>
+          <span class="scan-corner tr"></span>
+          <span class="scan-corner bl"></span>
+          <span class="scan-corner br"></span>
+
+          <span class="scan-sweep"></span>
+
+          <span class="leaf-glyph">
+            🌿
+          </span>
+
+
+          <div class="reading-chip">
+
+            <span class="reading-dot"></span>
+
+            <div>
+
+              <strong>
+                System online
+              </strong>
+
+              <small>
+                Ready to analyze
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================================
+         LEAF DETECTION
+         ========================================================== -->
+
+    <section
+      id="detect"
+      class="detect-section"
+    >
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          Leaf scanner
+        </p>
+
+
+        <h2>
+          Analyze your leaf
+        </h2>
+
+
+        <p>
+          Upload one clear, well-lit photo of a single leaf.
+          AgriSense AI handles the rest.
+        </p>
+
+      </div>
+
+
+
+      <div
+        class="detector"
+        id="detector"
+      >
+
+
+        <!-- ================= UPLOAD ================= -->
+
+        <div
+          id="uploadBox"
+          class="upload-box"
+          role="button"
+          tabindex="0"
+          aria-label="Upload a leaf image. Drag and drop a file here, or press Enter to browse."
+        >
+
+          <span class="scan-corner tl"></span>
+          <span class="scan-corner tr"></span>
+          <span class="scan-corner bl"></span>
+          <span class="scan-corner br"></span>
+
+
+          <div
+            class="upload-icon"
+            aria-hidden="true"
+          >
+            📸
+          </div>
+
+
+          <h3>
+            Drop a leaf photo here
+          </h3>
+
+
+          <p>
+            or click to browse your files
+          </p>
+
+
+          <span class="formats">
+
+            JPG &nbsp;·&nbsp;
+            PNG &nbsp;·&nbsp;
+            WEBP &nbsp;·&nbsp;
+            up to 10&nbsp;MB
+
+          </span>
+
+
+          <input
+            type="file"
+            id="imageInput"
+            accept="image/jpeg,image/png,image/webp"
+            aria-hidden="true"
+            tabindex="-1"
+            hidden
+          >
+
+
+          <button
+            id="browseButton"
+            class="btn btn-secondary"
+            type="button"
+          >
+            Choose image
+          </button>
+
+        </div>
+
+
+
+        <!-- ================= PREVIEW ================= -->
+
+        <div
+          id="previewContainer"
+          class="preview-container hidden"
+        >
+
+          <div class="preview-header">
+
+            <h3>
+              Ready to scan
+            </h3>
+
+
+            <button
+              id="removeButton"
+              class="icon-button"
+              type="button"
+              aria-label="Remove selected image"
+            >
+              ✕
+            </button>
+
+          </div>
+
+
+          <div class="preview-frame">
+
+            <span class="scan-corner tl"></span>
+            <span class="scan-corner tr"></span>
+            <span class="scan-corner bl"></span>
+            <span class="scan-corner br"></span>
+
+
+            <img
+              id="previewImage"
+              src=""
+              alt="Selected leaf preview"
+            >
+
+          </div>
+
+
+          <div class="file-info">
+
+            <span
+              id="fileName"
+              class="file-name"
+            >
+              image.jpg
+            </span>
+
+
+            <span
+              id="fileSize"
+              class="file-size"
+            >
+              0 KB
+            </span>
+
+          </div>
+
+
+          <button
+            id="analyzeButton"
+            class="btn btn-primary btn-block"
+            type="button"
+          >
+
+            Analyze leaf
+
+            <span aria-hidden="true">
+              →
+            </span>
+
+          </button>
+
+        </div>
+
+
+
+        <!-- ================= LOADING ================= -->
+
+        <div
+          id="loadingContainer"
+          class="loading-container hidden"
+          role="status"
+          aria-live="polite"
+        >
+
+          <div class="scanner">
+
+            <span class="scanner-ring"></span>
+
+            <span
+              class="scanner-icon"
+              aria-hidden="true"
+            >
+              🌱
+            </span>
+
+          </div>
+
+
+          <h3>
+            Analyzing leaf&hellip;
+          </h3>
+
+
+          <p>
+            Checking texture, color and spotting patterns
+          </p>
+
+        </div>
+
+
+
+        <!-- ================= ERROR ================= -->
+
+        <div
+          id="errorContainer"
+          class="error-container hidden"
+          role="alert"
+        >
+
+          <div
+            class="error-icon"
+            aria-hidden="true"
+          >
+            ⚠️
+          </div>
+
+
+          <h3>
+            Scan didn't go through
+          </h3>
+
+
+          <p id="errorMessage">
+            Something went wrong. Please try again.
+          </p>
+
+
+          <button
+            id="retryButton"
+            class="btn btn-secondary"
+            type="button"
+          >
+            Try again
+          </button>
+
+        </div>
+
+
+
+        <!-- ================= RESULT ================= -->
+
+        <div
+          id="resultContainer"
+          class="result-container hidden"
+          aria-live="polite"
+        >
+
+          <div class="result-image">
+
+            <img
+              id="resultImage"
+              src=""
+              alt="Analyzed leaf"
+            >
+
+
+            <span class="specimen-tag">
+              Specimen&nbsp;01
+            </span>
+
+          </div>
+
+
+          <div class="result-details">
+
+            <p class="result-label">
+              AI analysis result
+            </p>
+
+
+            <h2 id="diseaseName">
+              Disease name
+            </h2>
+
+
+            <span
+              id="statusBadge"
+              class="status-badge"
+            >
+              STATUS
+            </span>
+
+
+            <div class="confidence-section">
+
+              <div class="confidence-top">
+
+                <span>
+                  Confidence
+                </span>
+
+                <strong id="confidenceValue">
+                  0%
+                </strong>
+
+              </div>
+
+
+              <div class="confidence-bar">
+
+                <div
+                  id="confidenceFill"
+                  class="confidence-fill"
+                ></div>
+
+              </div>
+
+
+              <small id="confidenceLevel">
+                Confidence level
+              </small>
+
+            </div>
+
+
+            <div class="prediction-message">
+
+              <span aria-hidden="true">
+                🌱
+              </span>
+
+              <p id="predictionMessage">
+                Analysis completed.
+              </p>
+
+            </div>
+
+
+            <div class="result-actions">
+
+              <button
+                id="newAnalysisButton"
+                class="btn btn-secondary"
+                type="button"
+              >
+                ↻ Scan another leaf
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================================
+         LIVE FIELD TELEMETRY
+         ========================================================== -->
+
+    <section
+      class="sensors-section"
+      id="sensors"
+    >
+
+      <div class="section-heading">
+
+        <span class="eyebrow">
+          Live Field Telemetry
+        </span>
+
+
+        <h2>
+          Your Field, <span>Live.</span>
+        </h2>
+
+
+        <p>
+          Real-time environmental readings streamed directly
+          from the AgriSense ESP32 sensor unit.
+        </p>
+
+      </div>
+
+
+
+      <!-- Telemetry panel -->
+
+      <div class="telemetry-panel">
+
+
+        <!-- Connection header -->
+
+        <div class="telemetry-header">
+
+          <div class="telemetry-title">
+
+            <div class="telemetry-live-indicator">
+
+              <span></span>
+
+            </div>
+
+
+            <div>
+
+              <strong>
+                ESP32 Telemetry
+              </strong>
+
+              <small>
+                WiFi · AgriSense Rover
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="telemetry-actions">
+
+            <div
+              id="sensor-status"
+              class="sensor-status sensor-offline"
+            >
+              ● ESP32 Disconnected
+            </div>
+
+
+            <button
+              id="bluetoothButton"
+              class="btn btn-primary telemetry-connect"
+              type="button"
+            >
+              Connect ESP32
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Sensor grid -->
+
+        <div class="sensors-panel">
+
+
+          <!-- Temperature -->
+
+          <article class="sensor-card sensor-temperature">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🌡️
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Temperature
+            </h3>
+
+
+            <div
+              id="temperature"
+              class="sensor-value"
+            >
+              -- °C
+            </div>
+
+
+            <span class="sensor-subvalue">
+              DHT11 · Live reading
+            </span>
+
+          </article>
+
+
+
+          <!-- Humidity -->
+
+          <article class="sensor-card sensor-humidity">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                💧
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Humidity
+            </h3>
+
+
+            <div
+              id="humidity"
+              class="sensor-value"
+            >
+              -- %
+            </div>
+
+
+            <span class="sensor-subvalue">
+              DHT11 · Relative humidity
+            </span>
+
+          </article>
+
+
+
+          <!-- Soil moisture -->
+
+          <article class="sensor-card sensor-soil">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🌱
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Soil Moisture
+            </h3>
+
+
+            <div
+              id="soil"
+              class="sensor-value"
+            >
+              -- %
+            </div>
+
+
+            <span
+              id="soilRaw"
+              class="sensor-subvalue"
+            >
+              Raw ADC · --
+            </span>
+
+          </article>
+
+
+
+          <!-- MQ-2 -->
+
+          <article class="sensor-card sensor-mq2">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🔥
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              MQ-2
+            </h3>
+
+
+            <div
+              id="mq2"
+              class="sensor-value"
+            >
+              --
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Analog sensor reading
+            </span>
+
+          </article>
+
+
+
+          <!-- MQ-135 -->
+
+          <article class="sensor-card sensor-mq135">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🧪
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              MQ-135
+            </h3>
+
+
+            <div
+              id="mq135"
+              class="sensor-value"
+            >
+              --
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Analog sensor reading
+            </span>
+
+          </article>
+
+
+
+          <!-- Leaf Moisture -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🍃
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Leaf Moisture
+            </h3>
+
+
+            <div
+              id="leafRaw"
+              class="sensor-value"
+            >
+              --
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Raw sensor reading
+            </span>
+
+          </article>
+
+
+
+          <!-- Rain -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🌧️
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Rain Sensor
+            </h3>
+
+
+            <div
+              id="rainRaw"
+              class="sensor-value"
+            >
+              --
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Raw ADC reading
+            </span>
+
+          </article>
+
+
+
+          <!-- DS18B20 -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                🌡️
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              DS18B20
+            </h3>
+
+
+            <div
+              id="ds18b20"
+              class="sensor-value"
+            >
+              -- °C
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Waterproof probe
+            </span>
+
+          </article>
+
+
+
+          <!-- Ultrasonic 1 -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                📡
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Ultrasonic 1
+            </h3>
+
+
+            <div
+              id="ultrasonic1"
+              class="sensor-value"
+            >
+              -- cm
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Distance sensor
+            </span>
+
+          </article>
+
+
+
+          <!-- Ultrasonic 2 -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                📡
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Ultrasonic 2
+            </h3>
+
+
+            <div
+              id="ultrasonic2"
+              class="sensor-value"
+            >
+              -- cm
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Distance sensor
+            </span>
+
+          </article>
+
+
+
+          <!-- Ultrasonic 3 -->
+
+          <article class="sensor-card">
+
+            <div class="sensor-card-top">
+
+              <span class="sensor-icon">
+                📡
+              </span>
+
+              <span class="sensor-live-dot"></span>
+
+            </div>
+
+
+            <h3>
+              Ultrasonic 3
+            </h3>
+
+
+            <div
+              id="ultrasonic3"
+              class="sensor-value"
+            >
+              -- cm
+            </div>
+
+
+            <span class="sensor-subvalue">
+              Distance sensor
+            </span>
+
+          </article>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             ROVER CONTROL
+             ===================================================== -->
+
+        <div
+          class="rover-control-panel"
+          id="roverControl"
+        >
+
+          <div class="telemetry-header">
+
+            <div class="telemetry-title">
+
+              <div class="telemetry-live-indicator">
+
+                <span></span>
+
+              </div>
+
+
+              <div>
+
+                <strong>
+                  Rover Control
+                </strong>
+
+                <small>
+                  ESP32 motor &amp; accessories
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div
+              id="motor-status"
+              class="sensor-status sensor-offline"
+            >
+              ● STOP
+            </div>
+
+          </div>
+
+
+
+          <!-- Motor controls -->
+
+          <div
+            class="rover-motor-controls"
+            aria-label="Rover motor controls"
+          >
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-motor="forward"
+              aria-label="Move rover forward"
+            >
+              ↑ Forward
+            </button>
+
+
+            <div class="rover-middle-controls">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-motor="left"
+                aria-label="Turn rover left"
+              >
+                ← Left
+              </button>
+
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-motor="stop"
+                aria-label="Stop rover"
+              >
+                ■ Stop
+              </button>
+
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-motor="right"
+                aria-label="Turn rover right"
+              >
+                Right →
+              </button>
+
+            </div>
+
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-motor="backward"
+              aria-label="Move rover backward"
+            >
+              ↓ Backward
+            </button>
+
+          </div>
+
+
+
+          <!-- =================================================
+               ACCESSORY CONTROLS
+               ================================================= -->
+
+          <div
+            class="rover-accessory-controls"
+            aria-label="Rover accessory controls"
+          >
+
+
+            <!-- Buzzer -->
+
+            <button
+              id="buzzerButton"
+              class="btn btn-secondary"
+              type="button"
+              data-accessory="buzzer"
+              aria-pressed="false"
+            >
+
+              🔊
+              <span>
+                Buzzer
+              </span>
+
+            </button>
+
+
+
+            <!-- Front Light -->
+
+            <button
+              id="frontLightButton"
+              class="btn btn-secondary"
+              type="button"
+              data-accessory="front-light"
+              aria-pressed="false"
+            >
+
+              💡
+              <span>
+                Front Light
+              </span>
+
+            </button>
+
+          </div>
+
+
+
+          <!-- =================================================
+               SPEED CONTROL
+               ================================================= -->
+
+          <div
+            class="rover-speed-control"
+            id="speedControl"
+          >
+
+            <div class="confidence-top">
+
+              <span>
+                Motor Speed
+              </span>
+
+
+              <strong id="speedValue">
+                100
+              </strong>
+
+            </div>
+
+
+            <input
+              id="speedSlider"
+              class="speed-slider"
+              type="range"
+              min="0"
+              max="255"
+              value="100"
+              step="1"
+              aria-label="Motor speed"
+            >
+
+
+            <div class="sensor-subvalue speed-range-labels">
+
+              <span>
+                0
+              </span>
+
+              <span>
+                255
+              </span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Keyboard hint -->
+
+          <div class="rover-keyboard-hint">
+
+            <span>
+              Keyboard:
+            </span>
+
+            <span>
+              W / ↑
+            </span>
+
+            <span>
+              A / ←
+            </span>
+
+            <span>
+              S / ↓
+            </span>
+
+            <span>
+              D / →
+            </span>
+
+            <span>
+              Space = Stop
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Sensor footer -->
+
+        <div class="sensor-footer">
+
+          <div class="sensor-stream">
+
+            <span class="stream-dot"></span>
+
+            <span>
+              Live sensor stream
+            </span>
+
+          </div>
+
+
+          <div
+            id="sensor-last-update"
+            class="sensor-last-update"
+          >
+            Waiting for ESP32 data...
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================================
+         HOW IT WORKS
+         ========================================================== -->
+
+    <section
+      id="how"
+      class="how-section"
+    >
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          Process
+        </p>
+
+
+        <h2>
+          From leaf to insight
+        </h2>
+
+
+        <p>
+          Four steps run automatically the moment you upload a photo.
+        </p>
+
+      </div>
+
+
+      <ol class="steps">
+
+
+        <li class="step">
+
+          <span class="step-number">
+            01
+          </span>
+
+
+          <div
+            class="step-icon"
+            aria-hidden="true"
+          >
+            📸
+          </div>
+
+
+          <h3>
+            Upload
+          </h3>
+
+
+          <p>
+            Photograph a single leaf in good light against
+            a plain background.
+          </p>
+
+        </li>
+
+
+
+        <li class="step">
+
+          <span class="step-number">
+            02
+          </span>
+
+
+          <div
+            class="step-icon"
+            aria-hidden="true"
+          >
+            🧠
+          </div>
+
+
+          <h3>
+            AI analysis
+          </h3>
+
+
+          <p>
+            MobileNetV3&#8209;Small examines color, texture
+            and lesion shape.
+          </p>
+
+        </li>
+
+
+
+        <li class="step">
+
+          <span class="step-number">
+            03
+          </span>
+
+
+          <div
+            class="step-icon"
+            aria-hidden="true"
+          >
+            🔍
+          </div>
+
+
+          <h3>
+            Detection
+          </h3>
+
+
+          <p>
+            The model ranks the most likely disease class
+            and its confidence.
+          </p>
+
+        </li>
+
+
+
+        <li class="step">
+
+          <span class="step-number">
+            04
+          </span>
+
+
+          <div
+            class="step-icon"
+            aria-hidden="true"
+          >
+            🌱
+          </div>
+
+
+          <h3>
+            Take action
+          </h3>
+
+
+          <p>
+            Review the verdict and decide on treatment
+            or further monitoring.
+          </p>
+
+        </li>
+
+      </ol>
+
+    </section>
+
+
+
+    <!-- ==========================================================
+         ABOUT
+         ========================================================== -->
+
+    <section
+      id="about"
+      class="about-section"
+    >
+
+      <div class="about-content">
+
+        <p class="eyebrow eyebrow-light">
+          About AgriSense
+        </p>
+
+
+        <h2>
+          Smarter fields.<br>
+          <span>Fewer surprises.</span>
+        </h2>
+
+
+        <p>
+          AgriSense is an agricultural technology project that helps
+          farmers spot crop disease early through leaf-image analysis
+          and live field sensor monitoring.
+        </p>
+
+
+        <p>
+          This prototype focuses on Shimla Mirch (pepper bell) leaf
+          disease detection, powered by a MobileNetV3&#8209;Small image
+          classification model trained on labeled leaf photography.
+        </p>
+
+
+        <p class="about-disclaimer">
+
+          AgriSense AI supports field decisions but does not replace
+          a qualified agronomist — when in doubt, confirm with a local
+          expert before treating.
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+
+  <footer>
+
+    <div class="footer-logo">
+      🌶️ AgriSense AI
+    </div>
+
+
+    <p>
+      AI-based crop disease detection for Shimla Mirch growers.
+    </p>
+
+
+    <span>
+      Built for smarter, more sustainable agriculture.
+    </span>
+
+  </footer>
+
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

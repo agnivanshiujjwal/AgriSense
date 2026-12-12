@@ -1,0 +1,1757 @@
+/* ==================================================================
+   AGRISENSE AI — DESIGN SYSTEM
+   A precision field-instrument aesthetic: near-black surfaces,
+   glass elevation and a two-signal accent system drawn from the
+   crop itself — sprout green for live/healthy data, chili coral
+   reserved for the brand mark and primary action.
+   ================================================================== */
+
+:root {
+  /* ---- Surfaces ---- */
+  --bg:            #08090b;
+  --bg-soft:       #0c0d10;
+  --surface-1:     rgba(255, 255, 255, 0.035);
+  --surface-2:     rgba(255, 255, 255, 0.055);
+  --surface-solid: #131418;
+  --surface-raised:#17181d;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-hairline: rgba(255, 255, 255, 0.06);
+
+  /* ---- Text ---- */
+  --text:          #F2F3F5;
+  --text-secondary:#A0A4AC;
+  --text-tertiary: #6C7078;
+  --text-on-accent:#06120C;
+
+  /* ---- Signal palette ---- */
+  --sprout:        #4ADE93;
+  --sprout-dark:   #2FBE78;
+  --sprout-wash:   rgba(74, 222, 147, 0.12);
+  --chili:         #FF6A4D;
+  --chili-dark:    #E85436;
+  --chili-wash:    rgba(255, 106, 77, 0.12);
+  --amber:         #F5B942;
+  --amber-wash:    rgba(245, 185, 66, 0.12);
+  --sky:           #5AA8F0;
+  --sky-wash:      rgba(90, 168, 240, 0.12);
+  --violet:        #A78BFA;
+  --violet-wash:   rgba(167, 139, 250, 0.12);
+  --danger:        #FB6A6A;
+  --danger-wash:   rgba(251, 106, 106, 0.12);
+
+  /* ---- Type ---- */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+
+  /* ---- Shape ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(74, 222, 147, 0.25), 0 8px 28px rgba(74, 222, 147, 0.18);
+
+  --max-width: 1180px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 12% -8%, rgba(74, 222, 147, 0.07), transparent 60%),
+    radial-gradient(900px 560px at 92% 8%, rgba(255, 106, 77, 0.06), transparent 55%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+svg { display: block; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--sprout);
+  color: var(--text-on-accent);
+  padding: 12px 18px;
+  border-radius: 0 0 8px 0;
+  z-index: 1000;
+  font-weight: 600;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--sprout);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hidden { display: none !important; }
+
+/* Small label used above headings — a colored marker + word,
+   not a tracked-out all-caps tag. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sprout);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sprout);
+  box-shadow: 0 0 0 4px var(--sprout-wash);
+}
+.eyebrow-light { color: #86E6B4; }
+
+h1, h2, h3 {
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+
+/* ==================================================================
+   NAVBAR
+   ================================================================== */
+
+.navbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  background: rgba(8, 9, 11, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--border-hairline);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: linear-gradient(155deg, var(--sprout) 0%, #1F8F58 100%);
+  color: #06140C;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 18px; height: 18px; }
+.logo-text b { color: var(--chili); font-weight: 700; }
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  padding: 6px 2px;
+  transition: color .2s var(--ease);
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sprout);
+  transition: right .25s var(--ease);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-cta {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-on-accent);
+  background: var(--sprout);
+  padding: 9px 18px;
+  border-radius: 100px;
+  transition: transform .2s var(--ease-spring), box-shadow .2s var(--ease), background .2s var(--ease);
+  white-space: nowrap;
+}
+.nav-cta:hover {
+  background: #63E7A9;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(74, 222, 147, 0.25);
+}
+.nav-cta:active { transform: translateY(0); }
+
+
+/* ==================================================================
+   BUTTONS
+   ================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 13px 22px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: transform .18s var(--ease-spring), background .2s var(--ease),
+              box-shadow .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+
+.btn-primary {
+  background: var(--sprout);
+  color: var(--text-on-accent);
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 10px 24px rgba(74, 222, 147, 0.22);
+}
+.btn-primary:hover { background: #63E7A9; transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 14px 30px rgba(74, 222, 147, 0.3); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface-2); border-color: var(--border-strong); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { background: var(--surface-1); border-color: var(--text-tertiary); }
+
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+.icon-button {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.icon-button:hover { background: var(--chili-wash); border-color: var(--chili); color: var(--chili); }
+
+
+/* ==================================================================
+   HERO
+   ================================================================== */
+
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 600px;
+  padding: clamp(52px, 8vw, 96px) clamp(20px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.hero h1 {
+  margin-top: 18px;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.hero h1 span { color: var(--sprout); }
+
+.hero-lede {
+  margin-top: 22px;
+  max-width: 500px;
+  color: var(--text-secondary);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+.hero-stats dt {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.hero-stats dd {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* --- Hero visual: scan frame signature element --- */
+
+.hero-visual { display: flex; justify-content: center; }
+
+.scan-frame {
+  width: 360px;
+  height: 420px;
+  border-radius: var(--r-xl);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgba(74, 222, 147, 0.16), transparent 55%),
+    linear-gradient(165deg, #16181c 0%, #0b0c0f 78%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.scan-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(74, 222, 147, 0.55);
+  opacity: .9;
+}
+.scan-corner.tl { top: 22px; left: 22px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.scan-corner.tr { top: 22px; right: 22px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.scan-corner.bl { bottom: 22px; left: 22px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.scan-corner.br { bottom: 22px; right: 22px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+.leaf-glyph {
+  font-size: 148px;
+  filter: drop-shadow(0 20px 34px rgba(0,0,0,.5)) saturate(1.05);
+}
+
+.scan-sweep {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sprout), transparent);
+  box-shadow: 0 0 20px 2px rgba(74, 222, 147, .55);
+  animation: sweep 3.4s infinite ease-in-out;
+}
+@keyframes sweep {
+  0%, 100% { top: 16%; }
+  50% { top: 84%; }
+}
+
+.reading-chip {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: rgba(15, 17, 20, 0.75);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+.reading-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--sprout);
+  box-shadow: 0 0 0 4px var(--sprout-wash);
+  flex-shrink: 0;
+}
+.reading-chip strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.reading-chip small { color: var(--text-tertiary); font-size: 12px; }
+
+
+/* ==================================================================
+   SECTION SHELLS
+   ================================================================== */
+
+.detect-section,
+.sensors-section,
+.how-section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 100px) clamp(20px, 5vw, 56px);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+.section-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.025em;
+}
+.section-heading h2 span { color: var(--sprout); }
+.section-heading p {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 15.5px;
+}
+
+
+/* ==================================================================
+   DETECTOR CARD
+   ================================================================== */
+
+.detector {
+  max-width: 880px;
+  margin: auto;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: clamp(20px, 4vw, 36px);
+  box-shadow: var(--shadow-md);
+}
+
+.upload-box {
+  min-height: 320px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  cursor: pointer;
+  background: var(--surface-1);
+  transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.upload-box .scan-corner { border-color: var(--text-tertiary); width: 22px; height: 22px; opacity: .6; }
+.upload-box:hover,
+.upload-box:focus-visible {
+  border-color: var(--sprout);
+  background: var(--sprout-wash);
+}
+.upload-box:hover .scan-corner,
+.upload-box:focus-visible .scan-corner { border-color: var(--sprout); opacity: 1; }
+.upload-box.drag-over {
+  border-color: var(--chili);
+  background: var(--chili-wash);
+}
+.upload-box.drag-over .scan-corner { border-color: var(--chili); opacity: 1; }
+
+.upload-icon {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--sprout);
+}
+.upload-icon svg { width: 26px; height: 26px; }
+.upload-box h3 { margin-top: 18px; font-size: 20px; }
+.upload-box p { margin-top: 6px; color: var(--text-secondary); font-size: 14.5px; }
+.formats {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.upload-box .btn-secondary { margin-top: 22px; }
+
+
+/* --- Preview --- */
+
+.preview-container { max-width: 560px; margin: auto; }
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.preview-header h3 { font-size: 18px; }
+
+.preview-frame {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.preview-frame .scan-corner { border-color: var(--amber); width: 22px; height: 22px; z-index: 2; }
+.preview-frame img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: var(--surface-1);
+}
+
+.file-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+
+.preview-container .btn { margin-top: 22px; }
+
+
+/* --- Loading --- */
+
+.loading-container { text-align: center; padding: 64px 20px; }
+
+.scanner {
+  width: 84px; height: 84px;
+  margin: auto;
+  position: relative;
+}
+.scanner-icon {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.scanner-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--sprout);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-container h3 { margin-top: 22px; font-size: 20px; }
+.loading-container p { margin-top: 8px; color: var(--text-secondary); font-size: 14.5px; }
+
+
+/* --- Error --- */
+
+.error-container {
+  text-align: center;
+  padding: 56px 24px;
+  max-width: 440px;
+  margin: auto;
+}
+.error-icon {
+  width: 56px; height: 56px;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--danger-wash);
+  color: var(--danger);
+  font-size: 26px;
+}
+.error-container h3 { margin-top: 18px; font-size: 19px; }
+.error-container p { margin-top: 8px; color: var(--text-secondary); line-height: 1.6; font-size: 14.5px; }
+.error-container .btn { margin-top: 22px; }
+
+
+/* --- Result --- */
+
+.result-container {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.result-image { position: relative; }
+.result-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.specimen-tag {
+  position: absolute;
+  top: 14px; left: 14px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(8, 9, 11, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.result-label {
+  color: var(--sprout);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.result-details h2 { margin-top: 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.025em; }
+
+.status-badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 13px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--sprout-wash);
+  color: var(--sprout);
+  border: 1px solid rgba(74, 222, 147, 0.25);
+}
+.status-badge[data-status="healthy"] { background: var(--sprout-wash); color: var(--sprout); border-color: rgba(74, 222, 147, 0.25); }
+.status-badge[data-status="warning"] { background: var(--amber-wash); color: var(--amber); border-color: rgba(245, 185, 66, 0.25); }
+.status-badge[data-status="danger"]  { background: var(--chili-wash); color: var(--chili); border-color: rgba(255, 106, 77, 0.25); }
+
+.confidence-section { margin-top: 28px; }
+.confidence-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 13.5px;
+}
+.confidence-top span { color: var(--text-secondary); }
+.confidence-top strong { color: var(--text); font-weight: 600; }
+
+.confidence-bar {
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.confidence-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sprout-dark), var(--sprout));
+  transition: width 1s var(--ease);
+}
+.confidence-section small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.prediction-message {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 22px;
+  padding: 15px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.prediction-message p { color: var(--text-secondary); line-height: 1.55; font-size: 14px; }
+
+.result-actions { margin-top: 24px; }
+
+
+/* ==================================================================
+   FIELD SENSORS — bento grid
+   ================================================================== */
+
+.telemetry-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 30px);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.telemetry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.telemetry-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.telemetry-title strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.telemetry-title small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+}
+
+.telemetry-live-indicator {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--sprout-wash);
+}
+.telemetry-live-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sprout);
+  animation: telemetryPulse 1.8s infinite ease-in-out;
+}
+@keyframes telemetryPulse {
+  0%, 100% { opacity: .5; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.telemetry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sensor-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.sensor-status.sensor-online {
+  background: var(--sprout-wash);
+  color: var(--sprout);
+  border: 1px solid rgba(74, 222, 147, 0.22);
+}
+.sensor-status.sensor-offline {
+  background: var(--chili-wash);
+  color: var(--chili);
+  border: 1px solid rgba(255, 106, 77, 0.2);
+}
+
+.telemetry-connect {
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+}
+
+/* --- Bento grid: first two tiles feature larger, the rest form
+       an even rhythm of secondary readings. --- */
+
+.sensors-panel {
+  max-width: none;
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(150px, auto);
+  gap: 14px;
+  position: relative;
+}
+
+.sensor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+}
+.sensor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Feature tiles: Temperature + Humidity read as the primary
+   at-a-glance signals, everything else is secondary detail. */
+.sensor-card:nth-of-type(1) { grid-column: span 2; grid-row: span 2; }
+.sensor-card:nth-of-type(2) { grid-column: span 2; }
+.sensor-card:nth-of-type(1) .sensor-value { font-size: clamp(40px, 5vw, 52px); margin-top: auto; }
+.sensor-card:nth-of-type(1) .sensor-card-top { margin-bottom: 4px; }
+
+.sensor-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sensor-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+  color: var(--sprout);
+}
+.sensor-icon svg { width: 19px; height: 19px; }
+
+.sensor-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sprout);
+  opacity: .6;
+  box-shadow: 0 0 0 3px var(--sprout-wash);
+}
+
+.sensor-card h3 {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: -0.005em;
+}
+
+.sensor-value {
+  margin-top: 4px;
+  font-size: clamp(26px, 3.4vw, 32px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sensor-subvalue {
+  display: block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+/* Per-sensor accent tints on the icon badge */
+.sensor-temperature .sensor-icon { color: var(--chili); }
+.sensor-humidity .sensor-icon    { color: var(--sky); }
+.sensor-soil .sensor-icon        { color: var(--sprout); }
+.sensor-mq2 .sensor-icon         { color: var(--amber); }
+.sensor-mq135 .sensor-icon       { color: var(--violet); }
+
+.sensor-card.sensor-updated { animation: sensorPulse .38s ease; }
+@keyframes sensorPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.sensor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.sensor-stream {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.stream-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sprout);
+  box-shadow: 0 0 0 3px var(--sprout-wash);
+}
+
+.sensor-last-update {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+
+/* ==================================================================
+   ROVER CONTROL
+   ================================================================== */
+
+.rover-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  grid-template-rows: repeat(3, 76px);
+  gap: 10px;
+  justify-content: center;
+  margin: 32px auto 0;
+}
+.rover-pad .btn {
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  flex-direction: column;
+  gap: 4px;
+}
+.rover-pad .btn svg { width: 20px; height: 20px; }
+.rover-forward  { grid-column: 2; grid-row: 1; }
+.rover-left     { grid-column: 1; grid-row: 2; }
+.rover-stop     { grid-column: 2; grid-row: 2; }
+.rover-right    { grid-column: 3; grid-row: 2; }
+.rover-backward { grid-column: 2; grid-row: 3; }
+
+
+/* ==================================================================
+   HOW IT WORKS
+   ================================================================== */
+
+.steps {
+  max-width: 1080px;
+  margin: auto;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.step {
+  position: relative;
+  padding: 26px 22px;
+  background: var(--surface-1);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  transition: transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+.step:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--surface-2); }
+
+.step-number {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.step-icon {
+  margin-top: 20px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--sprout);
+}
+.step-icon svg { width: 21px; height: 21px; }
+.step h3 { margin-top: 16px; font-size: 17px; }
+.step p { margin-top: 8px; color: var(--text-secondary); line-height: 1.6; font-size: 13.5px; }
+
+
+/* ==================================================================
+   ABOUT
+   ================================================================== */
+
+.about-section {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border-hairline);
+  padding: clamp(68px, 9vw, 112px) clamp(20px, 5vw, 56px);
+}
+
+.about-content { max-width: 680px; margin: auto; text-align: center; }
+.about-content h2 {
+  margin-top: 14px;
+  font-size: clamp(30px, 4.2vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.about-content h2 span { color: var(--sprout); }
+.about-content p {
+  margin-top: 18px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+.about-disclaimer {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+
+/* ==================================================================
+   FOOTER
+   ================================================================== */
+
+footer {
+  padding: 40px clamp(20px, 5vw, 56px);
+  text-align: center;
+  background: var(--bg);
+  border-top: 1px solid var(--border-hairline);
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+footer p { margin-top: 10px; color: var(--text-secondary); font-size: 13.5px; }
+footer span { display: block; margin-top: 6px; color: var(--text-tertiary); font-size: 12px; }
+
+
+/* ==================================================================
+   RESPONSIVE
+   ================================================================== */
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .sensors-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sensor-card:nth-of-type(1) { grid-column: span 2; }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-lede { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { margin-top: 8px; }
+  .scan-frame { width: 300px; height: 350px; }
+  .leaf-glyph { font-size: 128px; }
+  .result-container { grid-template-columns: 1fr; }
+  .telemetry-header { align-items: flex-start; flex-direction: column; }
+  .telemetry-actions { width: 100%; justify-content: space-between; }
+}
+
+@media (max-width: 560px) {
+  .navbar { padding: 0 5%; }
+  .nav-cta { display: none; }
+  .hero h1 { font-size: 38px; }
+  .section-heading h2 { font-size: 28px; }
+  .detector { padding: 16px; }
+  .upload-box { padding: 28px 16px; min-height: 290px; }
+  .steps { grid-template-columns: 1fr; }
+  .hero-stats { gap: 22px; }
+  .sensors-section { padding: 56px 16px; }
+  .telemetry-panel { padding: 16px; border-radius: var(--r-lg); }
+  .sensors-panel { grid-template-columns: 1fr; gap: 12px; }
+  .sensor-card:nth-of-type(1),
+  .sensor-card:nth-of-type(2) { grid-column: span 1; grid-row: span 1; }
+  .sensor-card:nth-of-type(1) .sensor-value { font-size: 30px; }
+  .sensor-card { min-height: 150px; padding: 20px; }
+  .sensor-footer { align-items: flex-start; flex-direction: column; }
+  .sensor-last-update { text-align: left; }
+  .rover-pad { grid-template-columns: repeat(3, 66px); grid-template-rows: repeat(3, 66px); }
+  .rover-pad .btn { width: 66px; height: 66px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-live-indicator span,
+  .sensor-card.sensor-updated {
+    animation: none;
+  }
+}
+/* ============================================================
+AGRISENSE AI — ROVER CONTROL UI
+static/style.css
+============================================================ */
+
+/* ============================================================
+ROVER CONTROL PANEL
+============================================================ */
+
+.rover-controls {
+width: 100%;
+max-width: 560px;
+margin: 24px auto;
+padding: 24px;
+border-radius: 24px;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.10);
+box-shadow:
+0 14px 40px rgba(0, 0, 0, 0.20),
+inset 0 1px 0 rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(14px);
+box-sizing: border-box;
+}
+
+/* ============================================================
+CONTROL HEADER
+============================================================ */
+
+.rover-controls .control-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 22px;
+}
+
+.rover-controls .control-title {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 0;
+font-size: 1.15rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+}
+
+.rover-controls .control-subtitle {
+margin: 4px 0 0;
+font-size: 0.78rem;
+opacity: 0.60;
+}
+
+/* ============================================================
+ROVER STATUS
+============================================================ */
+
+.rover-status {
+display: inline-flex;
+align-items: center;
+gap: 7px;
+padding: 7px 11px;
+border-radius: 999px;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.05em;
+background: rgba(255, 255, 255, 0.06);
+border: 1px solid rgba(255, 255, 255, 0.08);
+white-space: nowrap;
+}
+
+.rover-status::before {
+content: "";
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: currentColor;
+box-shadow: 0 0 10px currentColor;
+}
+
+/* ============================================================
+DIRECTION PAD
+============================================================ */
+
+.rover-direction-pad {
+width: min(100%, 330px);
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(3, 82px);
+gap: 10px;
+}
+
+/* Individual button positions */
+
+.rover-direction-pad [data-motor="forward"] {
+grid-column: 2;
+grid-row: 1;
+}
+
+.rover-direction-pad [data-motor="left"] {
+grid-column: 1;
+grid-row: 2;
+}
+
+.rover-direction-pad [data-motor="stop"] {
+grid-column: 2;
+grid-row: 2;
+}
+
+.rover-direction-pad [data-motor="right"] {
+grid-column: 3;
+grid-row: 2;
+}
+
+.rover-direction-pad [data-motor="backward"] {
+grid-column: 2;
+grid-row: 3;
+}
+
+/* ============================================================
+MOTOR BUTTON BASE
+============================================================ */
+
+.rover-direction-pad [data-motor] {
+position: relative;
+min-width: 0;
+border: 1px solid rgba(255, 255, 255, 0.11);
+border-radius: 18px;
+background:
+linear-gradient(
+145deg,
+rgba(255, 255, 255, 0.10),
+rgba(255, 255, 255, 0.035)
+);
+color: inherit;
+cursor: pointer;
+user-select: none;
+-webkit-user-select: none;
+touch-action: manipulation;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+font-size: 1.5rem;
+font-weight: 700;
+
+box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease,
+    border-color 0.12s ease;
+
+}
+
+/* ============================================================
+BUTTON HOVER
+============================================================ */
+
+.rover-direction-pad [data-motor] {
+transform: translateY(-2px);
+
+background:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.055)
+    );
+
+border-color: rgba(255, 255, 255, 0.18);
+
+box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+}
+
+/* ============================================================
+BUTTON PRESS
+============================================================ */
+
+.rover-direction-pad [data-motor] {
+transform: translateY(2px) scale(0.96);
+
+box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.18),
+    inset 0 2px 6px rgba(0, 0, 0, 0.12);
+
+}
+
+/* ============================================================
+STOP BUTTON
+============================================================ */
+
+.rover-direction-pad [data-motor="stop"] {
+border-radius: 50%;
+font-size: 1.2rem;
+font-weight: 800;
+letter-spacing: 0.04em;
+
+background:
+    radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.035)
+    );
+
+}
+
+/* ============================================================
+DIRECTION ARROWS
+============================================================ */
+
+.rover-direction-pad [data-motor="forward"]::before {
+content: "▲";
+}
+
+.rover-direction-pad [data-motor="backward"]::before {
+content: "▼";
+}
+
+.rover-direction-pad [data-motor="left"]::before {
+content: "◀";
+}
+
+.rover-direction-pad [data-motor="right"]::before {
+content: "▶";
+}
+
+.rover-direction-pad [data-motor="stop"]::before {
+content: "■";
+}
+
+/*
+If your HTML already contains button text/icons,
+hide it visually while retaining accessibility.
+*/
+
+.rover-direction-pad [data-motor] span,
+.rover-direction-pad [data-motor] .button-label {
+display: none;
+}
+
+/* ============================================================
+CONTROL DIVIDER
+============================================================ */
+
+.rover-controls .control-divider {
+width: 100%;
+height: 1px;
+margin: 24px 0 20px;
+background: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================
+EXTRA ROVER CONTROLS
+BUZZER + FRONT LIGHT
+============================================================ */
+
+.rover-extra-controls {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 12px;
+margin-top: 18px;
+}
+
+.rover-extra-button {
+min-height: 56px;
+border-radius: 15px;
+border: 1px solid rgba(255, 255, 255, 0.10);
+
+background:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.075),
+        rgba(255, 255, 255, 0.025)
+    );
+
+color: inherit;
+cursor: pointer;
+
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 9px;
+
+font-size: 0.9rem;
+font-weight: 700;
+
+transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+
+}
+
+.rover-extra-button {
+transform: translateY(-1px);
+
+background:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.045)
+    );
+
+border-color: rgba(255, 255, 255, 0.17);
+
+}
+
+.rover-extra-button {
+transform: scale(0.97);
+}
+
+/* Active state */
+
+.rover-extra-button.active {
+border-color: rgba(255, 255, 255, 0.25);
+
+background:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.06)
+    );
+
+box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.08);
+
+}
+
+/* ============================================================
+SPEED CONTROL
+============================================================ */
+
+.rover-speed-control {
+margin-top: 22px;
+padding: 17px;
+border-radius: 17px;
+
+background: rgba(255, 255, 255, 0.035);
+border: 1px solid rgba(255, 255, 255, 0.07);
+
+}
+
+.rover-speed-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 13px;
+}
+
+.rover-speed-label {
+font-size: 0.82rem;
+font-weight: 700;
+opacity: 0.80;
+}
+
+.rover-speed-value {
+min-width: 52px;
+padding: 5px 9px;
+border-radius: 8px;
+
+text-align: center;
+
+font-size: 0.78rem;
+font-weight: 800;
+
+background: rgba(255, 255, 255, 0.07);
+
+}
+
+/* ============================================================
+SPEED SLIDER
+============================================================ */
+
+.rover-speed-slider {
+width: 100%;
+height: 7px;
+margin: 0;
+appearance: none;
+-webkit-appearance: none;
+
+border-radius: 999px;
+
+background:
+    linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.08)
+    );
+
+outline: none;
+cursor: pointer;
+
+}
+
+/* Chrome / Edge / Safari */
+
+.rover-speed-slider::-webkit-slider-thumb {
+appearance: none;
+-webkit-appearance: none;
+
+width: 22px;
+height: 22px;
+
+border-radius: 50%;
+border: 2px solid rgba(255, 255, 255, 0.80);
+
+background: #ffffff;
+
+box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+
+cursor: grab;
+
+}
+
+.rover-speed-slider::-webkit-slider-thumb {
+cursor: grabbing;
+}
+
+/* Firefox */
+
+.rover-speed-slider::-moz-range-thumb {
+width: 22px;
+height: 22px;
+
+border-radius: 50%;
+border: 2px solid rgba(255, 255, 255, 0.80);
+
+background: #ffffff;
+
+box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+
+cursor: grab;
+
+}
+
+/* ============================================================
+SPEED RANGE LABELS
+============================================================ */
+
+.rover-speed-range {
+display: flex;
+justify-content: space-between;
+
+margin-top: 8px;
+
+font-size: 0.68rem;
+opacity: 0.45;
+
+}
+
+/* ============================================================
+KEYBOARD HINT
+============================================================ */
+
+.rover-keyboard-hint {
+margin-top: 16px;
+
+text-align: center;
+
+font-size: 0.70rem;
+line-height: 1.5;
+
+opacity: 0.45;
+
+}
+
+.rover-keyboard-hint kbd {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+min-width: 24px;
+height: 22px;
+
+margin: 0 2px;
+padding: 0 5px;
+
+border-radius: 6px;
+
+border: 1px solid rgba(255, 255, 255, 0.12);
+background: rgba(255, 255, 255, 0.05);
+
+font-family: inherit;
+font-size: 0.68rem;
+
+}
+
+/* ============================================================
+MOTOR STATUS
+============================================================ */
+
+#motor-status {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+min-height: 34px;
+padding: 7px 13px;
+
+border-radius: 999px;
+
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.08);
+
+font-size: 0.74rem;
+font-weight: 800;
+letter-spacing: 0.04em;
+
+}
+
+/* ============================================================
+RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 700px) {
+
+.rover-controls {
+    padding: 19px;
+    border-radius: 20px;
+}
+
+.rover-direction-pad {
+    grid-template-rows: repeat(3, 72px);
+    gap: 8px;
+}
+
+.rover-direction-pad [data-motor] {
+    border-radius: 15px;
+}
+
+}
+
+/* ============================================================
+RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 460px) {
+
+.rover-controls {
+    padding: 15px;
+    margin: 15px auto;
+}
+
+.rover-controls .control-header {
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.rover-direction-pad {
+    width: 100%;
+    grid-template-rows: repeat(3, 64px);
+    gap: 7px;
+}
+
+.rover-direction-pad [data-motor] {
+    border-radius: 14px;
+    font-size: 1.25rem;
+}
+
+.rover-direction-pad [data-motor="stop"] {
+    font-size: 1rem;
+}
+
+.rover-extra-controls {
+    grid-template-columns: 1fr;
+}
+
+.rover-speed-control {
+    padding: 14px;
+}
+
+}
+
+/* ============================================================
+TOUCH DEVICES
+============================================================ */
+
+@media (hover: none) {
+
+.rover-direction-pad [data-motor]:hover {
+    transform: none;
+}
+
+.rover-extra-button:hover {
+    transform: none;
+}
+
+}
+
+/* ============================================================
+REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+.rover-direction-pad [data-motor],
+.rover-extra-button {
+    transition: none;
+}
+
+}
+
+/* ============================================================
+END
+============================================================ */
