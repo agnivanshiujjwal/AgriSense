@@ -180,13 +180,13 @@ The following results are taken from the saved training history.
 
 ### 📈 Training vs Validation Accuracy
 
-![AgriSense Accuracy Graph](.ai_and_dataset/results/accuracy_graph.png)
+![AgriSense Accuracy Graph](ai_and_dataset/results/accuracy_graph.png)
 
 *Training and validation accuracy across 21 epochs.*
 
 ### 📉 Training vs Validation Loss
 
-![AgriSense Loss Graph](.ai_and_dataset/results/loss_graph.png)
+![AgriSense Loss Graph](ai_and_dataset/results/loss_graph.png)
 
 *Training and validation loss across 21 epochs.*
 
