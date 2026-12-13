@@ -11,6 +11,46 @@ This directory contains the crop disease detection software, sensor integration 
 - `website/` - Web frontend
 - `data/` - Dataset files (excluded from Git)
 
+---
+
+# 🧠 AI Model Performance
+
+AgriSense uses **MobileNetV3Small** for Capsicum leaf disease classification.
+
+### Model Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | MobileNetV3Small |
+| Input Resolution | 224 × 224 × 3 |
+| Output Classes | 6 |
+| Training Epochs | 21 |
+| Final Training Accuracy | 98.66% |
+| Best Validation Accuracy | 99.02% |
+| Framework | TensorFlow 2.21.0 |
+
+### 📈 Training Accuracy
+
+![AgriSense Accuracy Graph](ai_and_dataset/results/accuracy_graph.png)
+
+*Comparison of training and validation accuracy across 21 epochs.*
+
+### 📉 Training Loss
+
+![AgriSense Loss Graph](ai_and_dataset/results/loss_graph.png)
+
+*Training and validation loss throughout the training process.*
+
+### 🔬 Model Information
+
+- Model: `agrisense_mobilenetv3_best.keras`
+- Class mapping: `class_names.json`
+- Training history: `training_history.json`
+- Model input: RGB image (224 × 224)
+- Classification: Six Capsicum leaf categories
+
+**Note:** Validation accuracy represents performance on the validation dataset, not an independently verified test-set accuracy.
+
 ## Run the backend
 
 From this directory:
